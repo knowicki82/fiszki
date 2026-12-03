@@ -1,0 +1,1284 @@
+window.WORD_BATCHES = (window.WORD_BATCHES || []).concat(
+[
+  {
+    "no": "en test",
+    "pl": "test",
+    "level": "A2"
+  },
+  {
+    "no": "å anbefale",
+    "pl": "polecać",
+    "level": "B1"
+  },
+  {
+    "no": "en mulighet",
+    "pl": "możliwość",
+    "level": "A2"
+  },
+  {
+    "no": "å forklare kort",
+    "pl": "wyjaśnić krótko",
+    "level": "A2"
+  },
+  {
+    "no": "å undersøke videre",
+    "pl": "zbadać dalej",
+    "level": "B1"
+  },
+  {
+    "no": "å bestemme seg",
+    "pl": "zdecydować się",
+    "level": "A2"
+  },
+  {
+    "no": "å sammenfatte kort",
+    "pl": "krótko streścić",
+    "level": "B2"
+  },
+  {
+    "no": "en forbedring",
+    "pl": "ulepszenie",
+    "level": "B1"
+  },
+  {
+    "no": "å justere",
+    "pl": "wyregulować, skorygować",
+    "level": "B1"
+  },
+  {
+    "no": "å bekrefte",
+    "pl": "potwierdzić",
+    "level": "A2"
+  },
+  {
+    "no": "å benekte",
+    "pl": "zaprzeczyć",
+    "level": "B2"
+  },
+  {
+    "no": "å levere i tide",
+    "pl": "dostarczyć na czas",
+    "level": "A2"
+  },
+  {
+    "no": "å forklare forskjellen",
+    "pl": "wyjaśnić różnicę",
+    "level": "A2"
+  },
+  {
+    "no": "å opplyse",
+    "pl": "poinformować",
+    "level": "A2"
+  },
+  {
+    "no": "å kreve",
+    "pl": "wymagać, żądać",
+    "level": "B1"
+  },
+  {
+    "no": "å tilby",
+    "pl": "oferować",
+    "level": "A2"
+  },
+  {
+    "no": "å vurdere risiko",
+    "pl": "ocenić ryzyko",
+    "level": "B1"
+  },
+  {
+    "no": "å utsette",
+    "pl": "odroczyć, odłożyć",
+    "level": "B1"
+  },
+  {
+    "no": "å avslå",
+    "pl": "odrzucić (np. ofertę)",
+    "level": "B1"
+  },
+  {
+    "no": "å godkjenne",
+    "pl": "zatwierdzić",
+    "level": "A2"
+  },
+  {
+    "no": "å skape tillit",
+    "pl": "budować zaufanie",
+    "level": "B1"
+  },
+  {
+    "no": "en erfaring",
+    "pl": "doświadczenie",
+    "level": "B1"
+  },
+  {
+    "no": "å forbedre kvaliteten",
+    "pl": "poprawić jakość",
+    "level": "B1"
+  },
+  {
+    "no": "å redusere kostnader",
+    "pl": "zmniejszyć koszty",
+    "level": "B1"
+  },
+  {
+    "no": "å øke effektiviteten",
+    "pl": "zwiększyć efektywność",
+    "level": "B1"
+  },
+  {
+    "no": "å dokumentere",
+    "pl": "udokumentować",
+    "level": "B1"
+  },
+  {
+    "no": "å forenkle",
+    "pl": "uprościć",
+    "level": "B1"
+  },
+  {
+    "no": "å sammenligne priser",
+    "pl": "porównać ceny",
+    "level": "A2"
+  },
+  {
+    "no": "å kontakte",
+    "pl": "skontaktować się",
+    "level": "A2"
+  },
+  {
+    "no": "å oppdatere",
+    "pl": "zaktualizować",
+    "level": "A2"
+  },
+  {
+    "no": "å forklare årsaken",
+    "pl": "wyjaśnić przyczynę",
+    "level": "A2"
+  },
+  {
+    "no": "å beskrive en løsning",
+    "pl": "opisać rozwiązanie",
+    "level": "A2"
+  },
+  {
+    "no": "å få tak i",
+    "pl": "zdobyć, skontaktować się z",
+    "level": "A2"
+  },
+  {
+    "no": "å legge ved",
+    "pl": "dołączyć (załącznik)",
+    "level": "A2"
+  },
+  {
+    "no": "å fjerne",
+    "pl": "usunąć",
+    "level": "A2"
+  },
+  {
+    "no": "å endre",
+    "pl": "zmienić",
+    "level": "A2"
+  },
+  {
+    "no": "å sikre",
+    "pl": "zabezpieczyć, zapewnić",
+    "level": "B1"
+  },
+  {
+    "no": "å varsle",
+    "pl": "powiadomić",
+    "level": "A2"
+  },
+  {
+    "no": "å samarbeide",
+    "pl": "współpracować",
+    "level": "A2"
+  },
+  {
+    "no": "å spare tid",
+    "pl": "oszczędzić czas",
+    "level": "A2"
+  },
+  {
+    "no": "å foreslå forbedringer",
+    "pl": "zaproponować ulepszenia",
+    "level": "B1"
+  },
+  {
+    "no": "å fremheve",
+    "pl": "podkreślić, uwypuklić",
+    "level": "B2"
+  },
+  {
+    "no": "å avklare",
+    "pl": "doprecyzować",
+    "level": "B1"
+  },
+  {
+    "no": "å holde fristen",
+    "pl": "dotrzymać terminu",
+    "level": "A2"
+  },
+  {
+    "no": "å overskride fristen",
+    "pl": "przekroczyć termin",
+    "level": "B1"
+  },
+  {
+    "no": "å begrense",
+    "pl": "ograniczyć",
+    "level": "B1"
+  },
+  {
+    "no": "å tillate",
+    "pl": "pozwolić",
+    "level": "A2"
+  },
+  {
+    "no": "å forby",
+    "pl": "zabronić",
+    "level": "B1"
+  },
+  {
+    "no": "å unngå",
+    "pl": "unikać",
+    "level": "A2"
+  },
+  {
+    "no": "å oppfordre",
+    "pl": "zachęcać",
+    "level": "B1"
+  },
+  {
+    "no": "å fraråde",
+    "pl": "odradzać",
+    "level": "B2"
+  },
+  {
+    "no": "å tåle",
+    "pl": "znosić, wytrzymać",
+    "level": "B1"
+  },
+  {
+    "no": "å savne",
+    "pl": "tęsknić",
+    "level": "A2"
+  },
+  {
+    "no": "å stole på",
+    "pl": "ufać",
+    "level": "A2"
+  },
+  {
+    "no": "å tvile på",
+    "pl": "wątpić",
+    "level": "B1"
+  },
+  {
+    "no": "å regne med",
+    "pl": "liczyć na / spodziewać się",
+    "level": "A2"
+  },
+  {
+    "no": "å forutse",
+    "pl": "przewidzieć",
+    "level": "B2"
+  },
+  {
+    "no": "å evaluere",
+    "pl": "ewaluować, ocenić",
+    "level": "B1"
+  },
+  {
+    "no": "å sette i gang",
+    "pl": "uruchomić, rozpocząć",
+    "level": "A2"
+  },
+  {
+    "no": "å legge fram",
+    "pl": "przedstawić",
+    "level": "B1"
+  },
+  {
+    "no": "å håndtere",
+    "pl": "obsługiwać, radzić sobie",
+    "level": "B1"
+  },
+  {
+    "no": "å beregne",
+    "pl": "obliczyć",
+    "level": "B1"
+  },
+  {
+    "no": "å oppfylle krav",
+    "pl": "spełnić wymagania",
+    "level": "B1"
+  },
+  {
+    "no": "å redusere risiko",
+    "pl": "zmniejszyć ryzyko",
+    "level": "B1"
+  },
+  {
+    "no": "å yte service",
+    "pl": "świadczyć usługę",
+    "level": "B1"
+  },
+  {
+    "no": "å trekke konklusjon",
+    "pl": "wyciągnąć wniosek",
+    "level": "B1"
+  },
+  {
+    "no": "å oppnå resultater",
+    "pl": "osiągnąć rezultaty",
+    "level": "B1"
+  },
+  {
+    "no": "å opprettholde",
+    "pl": "utrzymywać",
+    "level": "B2"
+  },
+  {
+    "no": "å omgås",
+    "pl": "obcować, przebywać z",
+    "level": "B2"
+  },
+  {
+    "no": "å undersøke alternativer",
+    "pl": "sprawdzić alternatywy",
+    "level": "B1"
+  },
+  {
+    "no": "en fordel",
+    "pl": "zaleta, korzyść",
+    "level": "A2"
+  },
+  {
+    "no": "en ulempe",
+    "pl": "wada",
+    "level": "A2"
+  },
+  {
+    "no": "en mangel",
+    "pl": "niedobór, brak",
+    "level": "B1"
+  },
+  {
+    "no": "en løsning",
+    "pl": "rozwiązanie",
+    "level": "A2"
+  },
+  {
+    "no": "en årsak",
+    "pl": "przyczyna",
+    "level": "A2"
+  },
+  {
+    "no": "en tilbakemelding",
+    "pl": "informacja zwrotna",
+    "level": "B1"
+  },
+  {
+    "no": "en avtaleendring",
+    "pl": "zmiana umowy",
+    "level": "B1"
+  },
+  {
+    "no": "en rapport",
+    "pl": "raport",
+    "level": "A2"
+  },
+  {
+    "no": "å sende inn",
+    "pl": "złożyć (np. wniosek)",
+    "level": "A2"
+  },
+  {
+    "no": "å hente ut",
+    "pl": "pobrać, wydobyć",
+    "level": "A2"
+  },
+  {
+    "no": "å følge opp",
+    "pl": "śledzić, dopilnować",
+    "level": "B1"
+  },
+  {
+    "no": "å godta",
+    "pl": "zaakceptować",
+    "level": "A2"
+  },
+  {
+    "no": "å avvise",
+    "pl": "odrzucić",
+    "level": "B1"
+  },
+  {
+    "no": "å oppstå",
+    "pl": "pojawić się, wystąpić",
+    "level": "B1"
+  },
+  {
+    "no": "å undersøke grundig",
+    "pl": "badać gruntownie",
+    "level": "B2"
+  },
+  {
+    "no": "å formulere",
+    "pl": "formułować",
+    "level": "B1"
+  },
+  {
+    "no": "å oppsummere hovedpunkter",
+    "pl": "podsumować główne punkty",
+    "level": "B2"
+  },
+  {
+    "no": "å påpeke svakheter",
+    "pl": "wskazać słabości",
+    "level": "B2"
+  },
+  {
+    "no": "å styrke",
+    "pl": "wzmocnić",
+    "level": "B1"
+  },
+  {
+    "no": "å svekke",
+    "pl": "osłabić",
+    "level": "B1"
+  },
+  {
+    "no": "å forutse konsekvenser",
+    "pl": "przewidzieć konsekwencje",
+    "level": "B2"
+  },
+  {
+    "no": "å ta ansvar",
+    "pl": "wziąć odpowiedzialność",
+    "level": "A2"
+  },
+  {
+    "no": "å oppdatere systemet",
+    "pl": "zaktualizować system",
+    "level": "A2"
+  },
+  {
+    "no": "å opprette konto",
+    "pl": "utworzyć konto",
+    "level": "A2"
+  },
+  {
+    "no": "å logge inn",
+    "pl": "zalogować się",
+    "level": "A2"
+  },
+  {
+    "no": "å logge ut",
+    "pl": "wylogować się",
+    "level": "A2"
+  },
+  {
+    "no": "å omformulere",
+    "pl": "przeformułować",
+    "level": "B2"
+  },
+  {
+    "no": "å presisere",
+    "pl": "doprecyzować",
+    "level": "B2"
+  },
+  {
+    "no": "å analysere data",
+    "pl": "analizować dane",
+    "level": "B1"
+  },
+  {
+    "no": "å tolke resultater",
+    "pl": "interpretować wyniki",
+    "level": "B2"
+  },
+  {
+    "no": "å håndtere klager",
+    "pl": "obsługiwać skargi",
+    "level": "B1"
+  },
+  {
+    "no": "å behandle søknad",
+    "pl": "rozpatrzyć wniosek",
+    "level": "B1"
+  },
+  {
+    "no": "å bekrefte mottak",
+    "pl": "potwierdzić odbiór",
+    "level": "A2"
+  },
+  {
+    "no": "å endre innstillinger",
+    "pl": "zmienić ustawienia",
+    "level": "A2"
+  },
+  {
+    "no": "å utvikle strategi",
+    "pl": "opracować strategię",
+    "level": "B2"
+  },
+  {
+    "no": "å vurdere alternativer",
+    "pl": "rozważyć alternatywy",
+    "level": "B1"
+  },
+  {
+    "no": "å implementere",
+    "pl": "wdrożyć",
+    "level": "B2"
+  },
+  {
+    "no": "å teste",
+    "pl": "testować",
+    "level": "A2"
+  },
+  {
+    "no": "å feilsøke",
+    "pl": "diagnozować błąd",
+    "level": "B2"
+  },
+  {
+    "no": "å oppgradere",
+    "pl": "zaktualizować/ulepszyć",
+    "level": "B1"
+  },
+  {
+    "no": "å vedlikeholde",
+    "pl": "utrzymywać (serwis)",
+    "level": "B2"
+  },
+  {
+    "no": "å starte på nytt",
+    "pl": "uruchomić ponownie",
+    "level": "A2"
+  },
+  {
+    "no": "å lagre",
+    "pl": "zapisać",
+    "level": "A2"
+  },
+  {
+    "no": "å slette",
+    "pl": "usunąć",
+    "level": "A2"
+  },
+  {
+    "no": "å dele",
+    "pl": "udostępnić",
+    "level": "A2"
+  },
+  {
+    "no": "å sammenligne alternativer",
+    "pl": "porównać alternatywy",
+    "level": "B1"
+  },
+  {
+    "no": "å opprette prosjekt",
+    "pl": "założyć projekt",
+    "level": "B1"
+  },
+  {
+    "no": "å avslutte prosjekt",
+    "pl": "zakończyć projekt",
+    "level": "B1"
+  },
+  {
+    "no": "å planlegge",
+    "pl": "planować",
+    "level": "A2"
+  },
+  {
+    "no": "å prioritere",
+    "pl": "priorytetyzować",
+    "level": "B1"
+  },
+  {
+    "no": "å fordele oppgaver",
+    "pl": "rozdzielić zadania",
+    "level": "B1"
+  },
+  {
+    "no": "å samarbeide tett",
+    "pl": "blisko współpracować",
+    "level": "B1"
+  },
+  {
+    "no": "å kommunisere tydelig",
+    "pl": "komunikować się jasno",
+    "level": "B1"
+  },
+  {
+    "no": "å forhandle pris",
+    "pl": "negocjować cenę",
+    "level": "B2"
+  },
+  {
+    "no": "å vurdere kvalitet",
+    "pl": "ocenić jakość",
+    "level": "B1"
+  },
+  {
+    "no": "å påvise feil",
+    "pl": "wskazać błąd",
+    "level": "B2"
+  },
+  {
+    "no": "å rette feil",
+    "pl": "poprawić błąd",
+    "level": "A2"
+  },
+  {
+    "no": "å varsle på forhånd",
+    "pl": "uprzedzić z wyprzedzeniem",
+    "level": "B1"
+  },
+  {
+    "no": "å reservere tid",
+    "pl": "zarezerwować czas",
+    "level": "A2"
+  },
+  {
+    "no": "å sende påminnelse",
+    "pl": "wysłać przypomnienie",
+    "level": "A2"
+  },
+  {
+    "no": "å opprette avtale",
+    "pl": "utworzyć umowę/termin",
+    "level": "A2"
+  },
+  {
+    "no": "å gjøre unntak",
+    "pl": "zrobić wyjątek",
+    "level": "B1"
+  },
+  {
+    "no": "å overholde regler",
+    "pl": "przestrzegać zasad",
+    "level": "B2"
+  },
+  {
+    "no": "å bryte regler",
+    "pl": "łamać zasady",
+    "level": "B1"
+  },
+  {
+    "no": "å oppfylle frist",
+    "pl": "dotrzymać terminu",
+    "level": "A2"
+  },
+  {
+    "no": "å forlenge frist",
+    "pl": "przedłużyć termin",
+    "level": "B1"
+  },
+  {
+    "no": "å forkorte frist",
+    "pl": "skrócić termin",
+    "level": "B1"
+  },
+  {
+    "no": "å legge merke til detalj",
+    "pl": "zauważyć detal",
+    "level": "A2"
+  },
+  {
+    "no": "å oppklare misforståelse",
+    "pl": "wyjaśnić nieporozumienie",
+    "level": "B1"
+  },
+  {
+    "no": "å understreke betydning",
+    "pl": "podkreślić znaczenie",
+    "level": "B2"
+  },
+  {
+    "no": "å fremme forslag",
+    "pl": "wysunąć propozycję",
+    "level": "B2"
+  },
+  {
+    "no": "å trekke tilbake",
+    "pl": "wycofać",
+    "level": "B1"
+  },
+  {
+    "no": "å varsle endring",
+    "pl": "zawiadomić o zmianie",
+    "level": "A2"
+  },
+  {
+    "no": "å beskrive prosess",
+    "pl": "opisać proces",
+    "level": "A2"
+  },
+  {
+    "no": "å følge prosedyre",
+    "pl": "stosować procedurę",
+    "level": "B1"
+  },
+  {
+    "no": "å oppbevare sikkert",
+    "pl": "przechowywać bezpiecznie",
+    "level": "B1"
+  },
+  {
+    "no": "å verifisere identitet",
+    "pl": "zweryfikować tożsamość",
+    "level": "B2"
+  },
+  {
+    "no": "å bekrefte identitet",
+    "pl": "potwierdzić tożsamość",
+    "level": "B1"
+  },
+  {
+    "no": "å gjenopprette tilgang",
+    "pl": "przywrócić dostęp",
+    "level": "B1"
+  },
+  {
+    "no": "å begrunne beslutning",
+    "pl": "uzasadnić decyzję",
+    "level": "B2"
+  },
+  {
+    "no": "å begrense tilgang",
+    "pl": "ograniczyć dostęp",
+    "level": "B1"
+  },
+  {
+    "no": "å tildele tilgang",
+    "pl": "nadać dostęp",
+    "level": "B1"
+  },
+  {
+    "no": "å oppheve tilgang",
+    "pl": "cofnąć dostęp",
+    "level": "B2"
+  },
+  {
+    "no": "å oppdatere profilen",
+    "pl": "zaktualizować profil",
+    "level": "A2"
+  },
+  {
+    "no": "å vurdere behov",
+    "pl": "ocenić potrzeby",
+    "level": "B1"
+  },
+  {
+    "no": "å kartlegge krav",
+    "pl": "zidentyfikować wymagania",
+    "level": "B2"
+  },
+  {
+    "no": "å estimere tid",
+    "pl": "oszacować czas",
+    "level": "B1"
+  },
+  {
+    "no": "å måle fremgang",
+    "pl": "zmierzyć postęp",
+    "level": "B1"
+  },
+  {
+    "no": "å rapportere status",
+    "pl": "raportować status",
+    "level": "A2"
+  },
+  {
+    "no": "å utarbeide plan",
+    "pl": "opracować plan",
+    "level": "B2"
+  },
+  {
+    "no": "å konsultere ekspert",
+    "pl": "skonsultować eksperta",
+    "level": "B1"
+  },
+  {
+    "no": "å avstemme forventninger",
+    "pl": "uzgodnić oczekiwania",
+    "level": "B2"
+  },
+  {
+    "no": "å tilpasse løsning",
+    "pl": "dopasować rozwiązanie",
+    "level": "B1"
+  },
+  {
+    "no": "å teste på nytt",
+    "pl": "przetestować ponownie",
+    "level": "A2"
+  },
+  {
+    "no": "å overvåke",
+    "pl": "monitorować",
+    "level": "B2"
+  },
+  {
+    "no": "å varsle avvik",
+    "pl": "zgłosić odchylenie",
+    "level": "B2"
+  },
+  {
+    "no": "å analysere årsak",
+    "pl": "analizować przyczynę",
+    "level": "B1"
+  },
+  {
+    "no": "å foreslå tiltak",
+    "pl": "zaproponować działania",
+    "level": "B2"
+  },
+  {
+    "no": "å iverksette tiltak",
+    "pl": "wdrożyć działania",
+    "level": "B2"
+  },
+  {
+    "no": "å evaluere effekt",
+    "pl": "ocenić efekt",
+    "level": "B1"
+  },
+  {
+    "no": "å oppnå mål",
+    "pl": "osiągnąć cel",
+    "level": "B1"
+  },
+  {
+    "no": "å oppdatere dokumentasjon",
+    "pl": "zaktualizować dokumentację",
+    "level": "B1"
+  },
+  {
+    "no": "å arkivere",
+    "pl": "zarchiwizować",
+    "level": "A2"
+  },
+  {
+    "no": "å hente fram",
+    "pl": "przywołać, wydobyć",
+    "level": "A2"
+  },
+  {
+    "no": "å oppsummere funn",
+    "pl": "podsumować ustalenia",
+    "level": "B2"
+  },
+  {
+    "no": "å presentere resultat",
+    "pl": "przedstawić wynik",
+    "level": "B1"
+  },
+  {
+    "no": "å dele erfaring",
+    "pl": "podzielić się doświadczeniem",
+    "level": "B1"
+  },
+  {
+    "no": "å innhente informasjon",
+    "pl": "pozyskać informacje",
+    "level": "B2"
+  },
+  {
+    "no": "å henvise til",
+    "pl": "odwołać się do",
+    "level": "B2"
+  },
+  {
+    "no": "å følge anbefaling",
+    "pl": "stosować się do zalecenia",
+    "level": "B1"
+  },
+  {
+    "no": "å oppdatere innhold",
+    "pl": "zaktualizować treść",
+    "level": "A2"
+  },
+  {
+    "no": "å publisere",
+    "pl": "opublikować",
+    "level": "A2"
+  },
+  {
+    "no": "å avpublisere",
+    "pl": "wycofać publikację",
+    "level": "B1"
+  },
+  {
+    "no": "å moderere",
+    "pl": "moderować",
+    "level": "B2"
+  },
+  {
+    "no": "å filtrere",
+    "pl": "filtrować",
+    "level": "A2"
+  },
+  {
+    "no": "å sortere",
+    "pl": "sortować",
+    "level": "A2"
+  },
+  {
+    "no": "å gruppere",
+    "pl": "grupować",
+    "level": "A2"
+  },
+  {
+    "no": "å opprette kategori",
+    "pl": "utworzyć kategorię",
+    "level": "A2"
+  },
+  {
+    "no": "å endre kategori",
+    "pl": "zmienić kategorię",
+    "level": "A2"
+  },
+  {
+    "no": "å slette kategori",
+    "pl": "usunąć kategorię",
+    "level": "A2"
+  },
+  {
+    "no": "å søke etter",
+    "pl": "szukać",
+    "level": "A2"
+  },
+  {
+    "no": "å lagre utkast",
+    "pl": "zapisać szkic",
+    "level": "A2"
+  },
+  {
+    "no": "å sende til godkjenning",
+    "pl": "wysłać do akceptacji",
+    "level": "B1"
+  },
+  {
+    "no": "å kontakte støtte",
+    "pl": "skontaktować się ze wsparciem",
+    "level": "A2"
+  },
+  {
+    "no": "å opprette sak",
+    "pl": "utworzyć sprawę",
+    "level": "A2"
+  },
+  {
+    "no": "å lukke sak",
+    "pl": "zamknąć sprawę",
+    "level": "A2"
+  },
+  {
+    "no": "å gjenåpne sak",
+    "pl": "ponownie otworzyć sprawę",
+    "level": "B1"
+  },
+  {
+    "no": "å signere",
+    "pl": "podpisać",
+    "level": "A2"
+  },
+  {
+    "no": "å annullere",
+    "pl": "anulować",
+    "level": "B1"
+  },
+  {
+    "no": "å refundere",
+    "pl": "zwrócić środki",
+    "level": "B2"
+  },
+  {
+    "no": "å bekrefte betaling",
+    "pl": "potwierdzić płatność",
+    "level": "A2"
+  },
+  {
+    "no": "å avvise betaling",
+    "pl": "odrzucić płatność",
+    "level": "B1"
+  },
+  {
+    "no": "å tilpasse budsjett",
+    "pl": "dostosować budżet",
+    "level": "B2"
+  },
+  {
+    "no": "å følge budsjett",
+    "pl": "trzymać się budżetu",
+    "level": "B1"
+  },
+  {
+    "no": "å overskride budsjett",
+    "pl": "przekroczyć budżet",
+    "level": "B2"
+  },
+  {
+    "no": "å oppgi årsak",
+    "pl": "podać przyczynę",
+    "level": "A2"
+  },
+  {
+    "no": "å oppgi referanse",
+    "pl": "podać referencję",
+    "level": "A2"
+  },
+  {
+    "no": "å beskrive symptom",
+    "pl": "opisać objaw",
+    "level": "B1"
+  },
+  {
+    "no": "å anbefale løsning",
+    "pl": "polecić rozwiązanie",
+    "level": "B1"
+  },
+  {
+    "no": "å oppklare spørsmål",
+    "pl": "wyjaśnić pytanie",
+    "level": "B1"
+  },
+  {
+    "no": "å notere",
+    "pl": "zanotować",
+    "level": "A2"
+  },
+  {
+    "no": "å minne på",
+    "pl": "przypomnieć",
+    "level": "A2"
+  },
+  {
+    "no": "å ombooke",
+    "pl": "przełożyć rezerwację",
+    "level": "B1"
+  },
+  {
+    "no": "å bekrefte oppmøte",
+    "pl": "potwierdzić obecność",
+    "level": "A2"
+  },
+  {
+    "no": "å utebli",
+    "pl": "nie stawić się",
+    "level": "B1"
+  },
+  {
+    "no": "å opprette bruker",
+    "pl": "założyć użytkownika",
+    "level": "A2"
+  },
+  {
+    "no": "å deaktivere bruker",
+    "pl": "dezaktywować użytkownika",
+    "level": "B2"
+  },
+  {
+    "no": "å reaktivere bruker",
+    "pl": "reaktywować użytkownika",
+    "level": "B2"
+  },
+  {
+    "no": "å oppgi adresse",
+    "pl": "podać adres",
+    "level": "A2"
+  },
+  {
+    "no": "å endre passord",
+    "pl": "zmienić hasło",
+    "level": "A2"
+  },
+  {
+    "no": "å tilbakestille passord",
+    "pl": "zresetować hasło",
+    "level": "B1"
+  },
+  {
+    "no": "å angi språk",
+    "pl": "ustawić język",
+    "level": "A2"
+  },
+  {
+    "no": "å tilpasse varsel",
+    "pl": "dostosować powiadomienie",
+    "level": "B1"
+  },
+  {
+    "no": "å stille inn tidssone",
+    "pl": "ustawić strefę czasową",
+    "level": "B1"
+  },
+  {
+    "no": "å feire suksess",
+    "pl": "świętować sukces",
+    "level": "A2"
+  },
+  {
+    "no": "å håndtere risiko",
+    "pl": "zarządzać ryzykiem",
+    "level": "B2"
+  },
+  {
+    "no": "å utforske mulighet",
+    "pl": "zbadać możliwość",
+    "level": "B1"
+  },
+  {
+    "no": "å bekrefte identitet",
+    "pl": "potwierdzić tożsamość",
+    "level": "B1"
+  },
+  {
+    "no": "å utstede kvittering",
+    "pl": "wystawić paragon",
+    "level": "B1"
+  },
+  {
+    "no": "å opprette faktura",
+    "pl": "wystawić fakturę",
+    "level": "B1"
+  },
+  {
+    "no": "å betale faktura",
+    "pl": "opłacić fakturę",
+    "level": "A2"
+  },
+  {
+    "no": "å purre betaling",
+    "pl": "ponaglić płatność",
+    "level": "B2"
+  },
+  {
+    "no": "å utsette betaling",
+    "pl": "odroczyć płatność",
+    "level": "B1"
+  },
+  {
+    "no": "å dele opp betaling",
+    "pl": "rozłożyć płatność",
+    "level": "B2"
+  },
+  {
+    "no": "å overføre penger",
+    "pl": "przelać pieniądze",
+    "level": "B1"
+  },
+  {
+    "no": "å opprette avtalegiro",
+    "pl": "utworzyć zlecenie stałe",
+    "level": "B2"
+  },
+  {
+    "no": "å avslutte abonnement",
+    "pl": "zakończyć abonament",
+    "level": "A2"
+  },
+  {
+    "no": "å fornye abonnement",
+    "pl": "odnowić abonament",
+    "level": "A2"
+  },
+  {
+    "no": "å pause abonnement",
+    "pl": "zawiesić abonament",
+    "level": "B1"
+  },
+  {
+    "no": "å oppgradere plan",
+    "pl": "podnieść plan",
+    "level": "B1"
+  },
+  {
+    "no": "å nedgradere plan",
+    "pl": "obniżyć plan",
+    "level": "B1"
+  },
+  {
+    "no": "å synkronisere",
+    "pl": "synchronizować",
+    "level": "B1"
+  },
+  {
+    "no": "å eksportere data",
+    "pl": "eksportować dane",
+    "level": "A2"
+  },
+  {
+    "no": "å importere data",
+    "pl": "importować dane",
+    "level": "A2"
+  },
+  {
+    "no": "å kryptere",
+    "pl": "szyfrować",
+    "level": "B2"
+  },
+  {
+    "no": "å dekryptere",
+    "pl": "deszyfrować",
+    "level": "B2"
+  },
+  {
+    "no": "å anonymisere",
+    "pl": "anonimizować",
+    "level": "B2"
+  },
+  {
+    "no": "å maskere data",
+    "pl": "maskować dane",
+    "level": "B2"
+  },
+  {
+    "no": "å oppdage avvik",
+    "pl": "wykryć odchylenia",
+    "level": "B2"
+  },
+  {
+    "no": "å varsle brudd",
+    "pl": "zgłosić naruszenie",
+    "level": "B2"
+  },
+  {
+    "no": "å etterleve krav",
+    "pl": "spełniać wymogi",
+    "level": "B2"
+  },
+  {
+    "no": "å revidere",
+    "pl": "przeprowadzić audyt",
+    "level": "B2"
+  },
+  {
+    "no": "å dokumentere avvik",
+    "pl": "udokumentować niezgodność",
+    "level": "B2"
+  },
+  {
+    "no": "å korrigere avvik",
+    "pl": "skorygować niezgodność",
+    "level": "B2"
+  },
+  {
+    "no": "å lukke avvik",
+    "pl": "zamknąć niezgodność",
+    "level": "B2"
+  },
+  {
+    "no": "å bekrefte løsning",
+    "pl": "potwierdzić rozwiązanie",
+    "level": "B1"
+  }
+]
+);

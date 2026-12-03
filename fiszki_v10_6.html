@@ -1,0 +1,1304 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fiszki Norweskie — v10.6</title>
+  <style>
+    :root{ --bg:#0f172a; --panel:#0b1220; --muted:#94a3b8; --text:#e5e7eb;
+           --accent:#22d3ee; --accent-2:#a78bfa; --good:#22c55e; --warn:#f59e0b; --bad:#ef4444; }
+    *{box-sizing:border-box}
+    body{ margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Inter,Arial,sans-serif; color:var(--text);
+      background: radial-gradient(1200px 600px at 80% -10%,#1f2937 0%,#0f172a 40%,#0b1220 100%); }
+    .wrap{max-width:1100px;margin:0 auto;padding:22px}
+    header{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap}
+    h1{font-weight:800;letter-spacing:.2px;font-size:clamp(18px,3vw,26px);margin:0}
+    .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    button{appearance:none;border:1px solid transparent;border-radius:12px;padding:10px 14px;background:#0b1220;color:var(--text);
+           cursor:pointer;transition:.2s;box-shadow:0 0 0 1px rgba(255,255,255,.06) inset}
+    button:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.3),0 0 0 1px rgba(255,255,255,.12) inset}
+    button:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:0 0 0 1px rgba(255,255,255,.06) inset}
+    button.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0b1220;font-weight:800;border:none}
+    button.ghost{background:transparent;border:1px solid rgba(255,255,255,.18)}
+    button.ghost.active{background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#0b1220; border-color:transparent; font-weight:800}
+    select.small{background:#0b1322;border:1px solid rgba(255,255,255,.18);color:var(--text);border-radius:10px;padding:8px}
+    .pill{font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(148,163,184,.15);border:1px solid rgba(148,163,184,.25);color:var(--muted)}
+    .pill.set{background:rgba(34,197,94,.15);border-color:rgba(34,197,94,.45);color:#86efac}
+    .snd-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+    .snd-row b{min-width:150px}
+    .snd-row .pill{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    label.btnfile{display:inline-block;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 14px;cursor:pointer;font-size:14px}
+    label.btnfile:hover{background:rgba(255,255,255,.05)}
+    .deck{margin-top:12px;display:grid;grid-template-columns:1fr;gap:12px}
+    .meta{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px;flex-wrap:wrap}
+    .stage{perspective:1200px;min-height:260px}
+    .card{position:relative;width:100%;min-height:220px;border-radius:20px;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.65,.25,1);
+          box-shadow:0 20px 60px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.06) inset;background:linear-gradient(180deg,#0e1528 0%,#0c1222 100%)}
+    .card.flipped{transform:rotateY(180deg)} .card.no-anim{transition:none}
+    .face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px 16px;border-radius:20px;backface-visibility:hidden}
+    .front{color:var(--muted)} .back{transform:rotateY(180deg);}
+    .word{font-weight:800;text-align:center;line-height:1.1}
+    .word .pl{font-size:clamp(18px,3.4vw,28px)} .word .no{font-size:clamp(22px,4.6vw,40px)}
+    .lvl{position:absolute;top:12px;left:12px}
+    .end-icon{width:96px;height:96px;display:block;margin:0 auto 10px}
+    .card{cursor:pointer}
+    .speak{position:absolute;top:12px;right:12px;font-size:13px;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 10px;background:rgba(148,163,184,.08);color:#d1d5db}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px} .actions button{flex:1;min-width:160px}
+    .actions .bad{border-color:rgba(239,68,68,.35);background:rgba(239,68,68,.1)}
+    .actions .ok{border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.1)}
+    .actions .good{border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.1)}
+    .progress{height:10px;border-radius:999px;background:rgba(148,163,184,.15);overflow:hidden}
+    .bar{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .3s}
+    .results{display:grid;gap:10px;margin-top:8px;padding:14px;border-radius:14px;background:rgba(148,163,184,.08);border:1px solid rgba(148,163,184,.18)}
+    .list{display:grid;gap:6px}
+    .item{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:10px;background:#0c1222;border:1px solid rgba(255,255,255,.06)}
+    .muted{color:var(--muted)} .hidden{display:none!important}
+    .panel{margin-top:16px;padding:14px;border-radius:14px;background:var(--panel);border:1px solid rgba(255,255,255,.08)}
+    table{width:100%;border-collapse:collapse} th,td{border-bottom:1px solid rgba(255,255,255,.08);padding:8px;text-align:left;vertical-align:middle}
+    th.sortable{cursor:pointer; user-select:none}
+    th.sortable .arrow{margin-left:6px;font-size:12px;opacity:.7}
+    tr:last-child td{border-bottom:none} input,select{background:#0b1322;border:1px solid rgba(255,255,255,.15);color:var(--text);border-radius:10px;padding:8px}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px} @media (max-width:800px){.grid2{grid-template-columns:1fr}}
+    .rec{display:inline-flex;gap:6px;align-items:center} .rec .dot{width:10px;height:10px;border-radius:999px;background:transparent;border:2px solid rgba(255,255,255,.3);}
+    .rec.on .dot{background:#ef4444;border-color:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.3)} .rec .time{font-size:12px;color:var(--muted);min-width:48px;text-align:center}
+    .toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#111827;color:#e5e7eb;padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.15);box-shadow:0 10px 30px rgba(0,0,0,.35);z-index:1000}
+    .row-actions{display:flex;gap:6px;flex-wrap:wrap}
+    .inline{background:#0b1322;border:1px solid rgba(255,255,255,.15);color:var(--text);border-radius:8px;padding:6px;width:100%}
+
+    /* Filtry: poziom + kategoria (wielokrotny wybór) */
+    .filters{display:contents}
+    .ms{position:relative}
+    .ms summary{list-style:none;cursor:pointer;font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(148,163,184,.15);border:1px solid rgba(148,163,184,.25);color:var(--muted)}
+    .ms-box{position:absolute;z-index:50;top:120%;left:0;min-width:200px;max-height:300px;overflow:auto;background:#0b1322;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:8px}
+    .ms-box label{display:flex;gap:8px;align-items:center;padding:4px 2px;white-space:nowrap}
+    .ms-box input{padding:0}
+
+    /* Landing */
+    .landing{
+      min-height:100vh; display:grid; place-items:center; padding:24px;
+      background: radial-gradient(1000px 500px at 80% -10%,#1f2937 0%,#0f172a 40%,#0b1220 100%);
+    }
+    .landing-box{ max-width:760px; width:100%; background:rgba(11,18,32,.75); border:1px solid rgba(255,255,255,.15);
+      border-radius:22px; padding:28px; box-shadow:0 30px 80px rgba(0,0,0,.45); text-align:center }
+    .landing h1{ font-size:clamp(28px,5vw,44px); margin:0 0 8px 0 }
+    .landing p{ color:var(--muted); margin:0 0 18px 0 }
+    .landing .btns{ display:flex; gap:12px; flex-wrap:wrap; justify-content:center }
+  </style>
+</head>
+<body>
+
+<section id="landing" class="landing">
+  <div class="landing-box">
+    <h1>Fiszki Norweskie</h1>
+    <p>Wybierz tryb nauki</p>
+    <div class="btns">
+      <button id="goWords" class="primary">Słówka</button>
+      <button id="goIdioms" class="ghost">Idiomy</button>
+      <button id="goProverbs" class="ghost">Powiedzenia / Przysłowia</button>
+    </div>
+    <div style="margin-top:10px" class="muted">🇳🇴 + 🇵🇱 — norweski ⇄ polski</div>
+  </div>
+</section>
+
+<div id="app" class="wrap hidden">
+  <header>
+    <h1 id="title">Fiszki: norweski ⇄ polski (A1–B2)</h1>
+    <div class="controls">
+      <button id="generate" class="primary">Generuj</button>
+      <span id="lblLevel" class="filters">
+        <details class="ms">
+          <summary>Poziom: <span id="msLevelTxt">wszystkie</span></summary>
+          <div class="ms-box" id="msLevelBox"></div>
+        </details>
+        <details class="ms">
+          <summary>Kategoria: <span id="msCatTxt">wszystkie</span></summary>
+          <div class="ms-box" id="msCatBox"></div>
+        </details>
+      </span>
+      <label class="pill">Ilość
+        <select id="countSelect" class="small">
+          <option>10</option><option>20</option><option>30</option><option>50</option>
+        </select>
+      </label>
+      <button id="toggleSettings" class="ghost">Ustawienia dźwięku</button>
+      <button id="btnDb" class="ghost">Baza słówek</button>
+      <button id="btnAdd" class="ghost">Dodaj fiszkę</button>
+      <button id="btnStats" class="ghost">Statystyki</button>
+      <span id="counter" class="pill">0/10</span>
+      <button id="backHome" class="ghost">← Start</button>
+    </div>
+  </header>
+
+  <div class="meta">
+    <span>Najpierw polskie tłumaczenie. Kliknij kartę lub <b>Odwróć kartę</b>, żeby zobaczyć norweski. Potem wybierz: <b>nie wiem</b> / <b>wiem, ale nie znam pisowni</b> / <b>wiem</b>.</span>
+    <span id="secureWarn" class="pill hidden">Nagrywanie działa najlepiej z HTTPS lub http://localhost (kontekst: <span id="secureVal"></span>)</span>
+  </div>
+
+  <div class="deck">
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="stage">
+      <div class="card no-anim" id="card">
+        <div class="face front">
+          <div class="word">
+            <div class="lvl pill" id="lvl">—</div>
+            <div class="pl" id="pl">Wybierz tryb, ustaw opcje i kliknij „Generuj”.</div>
+          </div>
+        </div>
+        <div class="face back">
+          <button id="speakBtn" class="speak">🔊 Wymowa</button>
+          <div class="word">
+            <div class="lvl pill" id="lvl2">—</div>
+            <div class="no" id="no"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="reveal" class="ghost">Odwróć kartę</button>
+      <button id="btn-bad" class="bad">nie wiem</button>
+      <button id="btn-ok" class="ok">wiem, ale nie znam pisowni</button>
+      <button id="btn-good" class="good">wiem</button>
+    </div>
+    <div id="summary" class="results hidden"></div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div id="settings" class="panel hidden">
+    <h3>Ustawienia dźwięku</h3>
+    <div class="grid2">
+      <div>
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px">
+          <label for="volume">Głośność</label>
+          <input id="volume" type="range" min="0" max="100" value="80">
+          <label><input id="mute" type="checkbox"> wycisz</label>
+          <button id="testAll" class="ghost">Test wszystkich</button>
+        </div>
+
+        <div style="margin-top:12px">
+          <b>TTS (wymowa syntetyczna — używana tylko gdy brak nagrania lub pliku mp3)</b><br>
+          <label for="ttsVoice">Głos (domyślnie tylko norweskie):</label>
+          <select id="ttsVoice"></select>
+          <label style="margin-left:10px;font-size:12px;"><input type="checkbox" id="showAllVoices"> Pokaż wszystkie głosy</label>
+          <button id="ttsTest" class="ghost">Testuj TTS</button>
+          <button id="ttsScan" class="ghost">Przetestuj głosy po kolei</button>
+          <div id="voiceInfo" class="muted" style="margin-top:6px; display:none;"></div>
+          <div id="scanLog" class="muted" style="margin-top:6px; font-size:13px; white-space:pre-line"></div>
+        </div>
+
+        <div style="margin-top:10px">
+          <b>Wymowy (nagrania) – eksport/import</b><br>
+          <button id="exportPron" class="ghost">Eksportuj wymowy (JSON)</button>
+          <input id="importPron" type="file" accept="application/json" style="max-width:220px">
+          <div class="muted" style="font-size:12px">Nagrania i uploady są w <code>localStorage</code> pod kluczem <code>pron_map_v2</code> (DataURL). (Eksport/import wymowy — jeszcze niezaimplementowane.)</div>
+        </div>
+      </div>
+      <div>
+        <div style="display:grid;gap:0">
+          <div class="snd-row"><b>Flip (obrót kartki)</b><span id="stFlip" class="pill">domyślny</span>
+            <label class="btnfile" for="fileFlip">📁 Wybierz plik</label><input id="fileFlip" type="file" accept="audio/*" class="hidden">
+            <button id="playFlip" class="ghost">Odtwórz</button><button id="clearFlip" class="ghost">Usuń</button></div>
+          <div class="snd-row"><b>Brawa (wiem)</b><span id="stApplause" class="pill">domyślny</span>
+            <label class="btnfile" for="fileApplause">📁 Wybierz plik</label><input id="fileApplause" type="file" accept="audio/*" class="hidden">
+            <button id="playApplause" class="ghost">Odtwórz</button><button id="clearApplause" class="ghost">Usuń</button></div>
+          <div class="snd-row"><b>Buu (nie wiem)</b><span id="stBoo" class="pill">domyślny</span>
+            <label class="btnfile" for="fileBoo">📁 Wybierz plik</label><input id="fileBoo" type="file" accept="audio/*" class="hidden">
+            <button id="playBoo" class="ghost">Odtwórz</button><button id="clearBoo" class="ghost">Usuń</button></div>
+          <div class="snd-row"><b>Ups (bez pisowni)</b><span id="stOops" class="pill">domyślny</span>
+            <label class="btnfile" for="fileOops">📁 Wybierz plik</label><input id="fileOops" type="file" accept="audio/*" class="hidden">
+            <button id="playOops" class="ghost">Odtwórz</button><button id="clearOops" class="ghost">Usuń</button></div>
+        </div>
+        <div class="muted" style="font-size:12px;margin-top:8px">
+          Dźwięki domyślne to pliki z folderu <code>audio/app-sounds/</code>. Aby je zmienić, podmień pliki o tych samych nazwach.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DB -->
+  <div id="dbPanel" class="panel hidden">
+    <h3 id="dbTitle">Baza słówek</h3>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+      <input id="search" placeholder="Szukaj (PL/NOR/poziom: A1/A2/B1/B2/PP/ID)">
+      <button id="exportDict" class="ghost">Eksportuj bazę (JSON)</button>
+      <input id="importDict" type="file" accept="application/json" style="max-width:220px">
+    </div>
+    <table id="dbTable">
+      <thead>
+        <tr>
+          <th class="sortable" id="th-no">NOR <span class="arrow" id="ar-no"></span></th>
+          <th class="sortable" id="th-pl">PL <span class="arrow" id="ar-pl"></span></th>
+          <th class="sortable" id="th-level">Poziom / Typ <span class="arrow" id="ar-level">↕</span></th>
+          <th>Wymowa</th>
+          <th>Akcje</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <!-- Add -->
+  <div id="addPanel" class="panel hidden">
+    <h3 id="addTitle">Dodaj fiszkę</h3>
+    <div class="grid2">
+      <div><label>Norweski</label><br><input id="addNo" placeholder="np. en avtale"></div>
+      <div><label>Polski</label><br><input id="addPl" placeholder="np. umowa"></div>
+    </div>
+    <div style="margin-top:8px" id="addLvlWrap"><label>Poziom</label><br>
+      <select id="addLvl"><option>A1</option><option>A2</option><option>B1</option><option>B2</option></select>
+      <span id="ppHint" class="muted hidden">W tym trybie poziom ustawiany jest automatycznie.</span>
+    </div>
+    <div style="margin-top:8px"><label>Wymowa (opcjonalnie)</label><br><input id="addPron" type="file" accept="audio/*"></div>
+    <div class="actions" style="margin-top:10px">
+      <button id="addSave" class="primary">Zapisz</button>
+      <button id="addCancel" class="ghost">Anuluj</button>
+    </div>
+    <div id="addMsg" class="muted" style="margin-top:6px"></div>
+  </div>
+
+  <!-- Stats -->
+  <div id="statsPanel" class="panel hidden">
+    <h3>Statystyki</h3>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+      <button id="exportCSV" class="ghost">Eksportuj raport (CSV)</button>
+      <button id="clearStats" class="ghost">Wyczyść historię</button>
+    </div>
+    <table id="statsTable">
+      <thead><tr><th>Data</th><th>Rundy</th><th>Wiem</th><th>Bez pisowni</th><th>Nie wiem</th><th>Skuteczność</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<!-- Wbudowane paczki słówek (każdy plik dopisuje się do window.WORD_BATCHES).
+     Kolejne batche: dodaj kolejną linię <script src="..."></script>. -->
+<script src="words_a2b2.js"></script>
+<script src="words_a1_batch1.js"></script>
+<script src="words_a1_batch2.js"></script>
+<script src="words_a2_batch3.js"></script>
+<script src="words_b1_batch4.js"></script>
+<script src="words_b2_batch5.js"></script>
+<script src="words_przyslowia_batch6.js"></script>
+<script src="words_idiomy_podstawowe_batch7.js"></script>
+<script src="words_idiomy_zaawansowane_batch8.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // ===== KONFIGURACJA WERSJI =====
+  const PRO = false; // false = wersja zwykła, true = wersja pro
+  const FEATURES = {
+    words:    true,   // słówka
+    proverbs: true,   // przysłowia
+    idioms:   PRO,    // idiomy
+    history:  PRO     // historia nauki (jeszcze niepodpięte)
+  };
+  const MODE_INFO = {
+    WORDS: { title:'Fiszki: norweski ⇄ polski (A1–B2)', db:'Baza słówek',   add:'Dodaj fiszkę',                    level:null },
+    ID:    { title:'Idiomy',                             db:'Baza idiomów',  add:'Dodaj idiom',                     level:'ID' },
+    PP:    { title:'Powiedzenia / Przysłowia',           db:'Baza przysłów', add:'Dodaj przysłowie / powiedzenie',  level:'PP' }
+  };
+  const LEVEL_FEATURE = { PP:'proverbs', ID:'idioms' };
+  function levelAllowed(l){ return FEATURES[LEVEL_FEATURE[l] || 'words']; }
+  const AUDIO_DIRS = PRO ? { PP:'audio/przyslowia-sounds/', ID:'audio/idiom-sounds/' } : {};
+
+  // ===== MODE =====
+  let MODE = 'WORDS'; // 'WORDS' | 'PP' | 'ID'
+  const SKEY = {
+    dictUser: 'user_words_v1',
+    dictRemoved: 'user_words_removed_v1',
+    pronMap: 'pron_map_v2',
+    stats: 'stats_log_v1',
+    flip:'snd_flip', applause:'snd_applause', boo:'snd_boo', oops:'snd_oops',
+    volume:'snd_volume', mute:'snd_mute',
+    ttsVoice: 'tts_voice_uri',
+    lastMode: 'last_mode_v1'
+  };
+  const LEVELS = ['A1','A2','B1','B2','PP','ID'];
+  const WORD_LEVELS = ['A1','A2','B1','B2'];
+
+  const landing = document.getElementById('landing');
+  const app = document.getElementById('app');
+  const goWords = document.getElementById('goWords');
+  const goIdioms = document.getElementById('goIdioms');
+  const goProverbs = document.getElementById('goProverbs');
+  const backHome = document.getElementById('backHome');
+  const title = document.getElementById('title');
+  const dbTitle = document.getElementById('dbTitle');
+  const addTitle = document.getElementById('addTitle');
+  const btnDb = document.getElementById('btnDb');
+  const lblLevel = document.getElementById('lblLevel');
+  const addLvlWrap = document.getElementById('addLvlWrap');
+  const ppHint = document.getElementById('ppHint');
+
+  function applyMode(){
+    const m = MODE_INFO[MODE];
+    const isWords = MODE === 'WORDS';
+    title.textContent = m.title;
+    dbTitle.textContent = m.db;
+    addTitle.textContent = m.add;
+    btnDb.textContent = m.db;
+    lblLevel.classList.toggle('hidden', !isWords);
+    addLvlWrap.classList.remove('hidden');
+    ppHint.classList.toggle('hidden', isWords);
+    if(!isWords) ppHint.innerHTML = 'W tym trybie poziom ustawiany jest automatycznie na <b>' + m.level + '</b>.';
+    // reset karty i rundy
+    deck = []; index = 0; flipped = false;
+    card.classList.remove('flipped');
+    setRatingsVisible(false);
+    summary.classList.add('hidden');
+    btnReveal.classList.remove('hidden');
+    updateProgress();
+    document.getElementById('pl').textContent = 'Wybierz opcje i kliknij „Generuj”.';
+    document.getElementById('no').textContent = '';
+    document.getElementById('lvl').textContent = '—';
+    document.getElementById('lvl2').textContent = '—';
+  }
+
+  function enterMode(newMode){
+    MODE = newMode;
+    localStorage.setItem(SKEY.lastMode, MODE);
+    landing.classList.add('hidden');
+    app.classList.remove('hidden');
+    applyMode();
+  }
+
+  goWords.addEventListener('click', ()=> enterMode('WORDS'));
+  goIdioms.addEventListener('click', ()=> enterMode('ID'));
+  goProverbs.addEventListener('click', ()=> enterMode('PP'));
+  goWords.classList.toggle('hidden', !FEATURES.words);
+  goIdioms.classList.toggle('hidden', !FEATURES.idioms);
+  goProverbs.classList.toggle('hidden', !FEATURES.proverbs);
+  backHome.addEventListener('click', ()=>{ app.classList.add('hidden'); landing.classList.remove('hidden'); });
+
+  // ===== DATA =====
+  // Mała wbudowana próbka + przysłowia. Reszta słówek przychodzi z plików words_*.js (window.WORD_BATCHES).
+  const BASE = [
+    {no:"omtrent", pl:"mniej więcej, około", level:"B1"},
+    {no:"egentlig", pl:"właściwie, tak naprawdę", level:"B1"},
+    {no:"å foretrekke", pl:"woleć, preferować", level:"B1"},
+    {no:"forskjellig", pl:"różny, odmienny", level:"A2"},
+    {no:"tydelig", pl:"wyraźny, jasny", level:"A2"},
+    {no:"å foreslå", pl:"proponować", level:"B1"},
+    {no:"en avtale", pl:"umowa, spotkanie (termin)", level:"A2"},
+    {no:"å oppleve", pl:"doświadczać, przeżywać", level:"B1"},
+    {no:"en opplevelse", pl:"przeżycie, doświadczenie", level:"B1"},
+    {no:"Bedre sent enn aldri.", pl:"Lepiej późno niż wcale.", level:"PP"},
+    {no:"Øvelse gjør mester.", pl:"Trening czyni mistrza.", level:"PP"},
+    {no:"Alle gode ting er tre.", pl:"Do trzech razy sztuka.", level:"PP"},
+    {no:"Den som venter på noe godt, venter ikke forgjeves.", pl:"Kto czeka na coś dobrego, nie czeka na próżno.", level:"PP"},
+    {no:"Morgenstund har gull i munn.", pl:"Ranne wstawanie popłaca.", level:"PP"}
+  ];
+  // Dołącz wbudowane paczki słówek (z plików words_*.js)
+  (window.WORD_BATCHES || []).forEach(w=>{
+    if(w && w.no && w.pl && LEVELS.includes(String(w.level).toUpperCase())){
+      BASE.push({
+        no: String(w.no).trim(),
+        pl: String(w.pl).trim(),
+        level: String(w.level).toUpperCase(),
+        cat: String(w.cat || '').trim()
+      });
+    }
+  });
+
+  // ===== Helpers & storage =====
+  const toast = document.getElementById('toast');
+  const $ = s => document.querySelector(s);
+  let toastTimer = null;
+  function showToast(msg, ms=1600){
+    toast.textContent = msg;
+    toast.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=> toast.classList.add('hidden'), ms);
+  }
+
+  const secure = window.isSecureContext || location.hostname === 'localhost';
+  document.getElementById('secureVal').textContent = secure ? 'OK' : 'niezabezpieczony';
+  document.getElementById('secureWarn').classList.toggle('hidden', secure);
+
+  function loadUserDict(){ try{ return JSON.parse(localStorage.getItem(SKEY.dictUser) || '[]'); }catch(e){ return []; } }
+  function saveUserDict(arr){ localStorage.setItem(SKEY.dictUser, JSON.stringify(arr)); }
+  function loadRemoved(){ try{ return JSON.parse(localStorage.getItem(SKEY.dictRemoved) || '[]'); }catch(e){ return []; } }
+  function saveRemoved(arr){ localStorage.setItem(SKEY.dictRemoved, JSON.stringify(arr)); }
+  function loadPronMap(){ try{ return JSON.parse(localStorage.getItem(SKEY.pronMap) || '{}'); }catch(e){ return {}; } }
+  function savePronMap(m){ localStorage.setItem(SKEY.pronMap, JSON.stringify(m)); }
+  function getDict(){
+    const removed = new Set(loadRemoved());
+    const map = new Map();
+    BASE.forEach(w=>{ if(!removed.has(w.no)) map.set(w.no, {...w}); });
+    loadUserDict().forEach(w=>{ if(!removed.has(w.no)) map.set(w.no, {...map.get(w.no), ...w}); });
+    return Array.from(map.values()).filter(w=> levelAllowed(w.level));
+  }
+  async function fileToDataUrl(file){
+    return new Promise((resolve, reject)=>{
+      const fr = new FileReader();
+      fr.onload = ()=> resolve(fr.result);
+      fr.onerror = reject;
+      fr.readAsDataURL(file);
+    });
+  }
+
+  // ===== Sounds =====
+  const volume = $('#volume'), mute = $('#mute'), testAll = $('#testAll');
+  function loadAudioSettings(){
+    if(volume) volume.value = Number(localStorage.getItem(SKEY.volume) ?? 80);
+    if(mute) mute.checked = localStorage.getItem(SKEY.mute) === '1';
+  }
+  loadAudioSettings();
+  function getVolume(){ return (Number(volume?.value || 80) || 80) / 100; }
+  function isMuted(){ return mute?.checked; }
+
+  // --- Dźwięki domyślne: pliki z folderu audio/app-sounds/ ---
+  // Aby zmienić dźwięk, podmień plik o tej samej nazwie. Nowe dźwięki dodawaj w tym samym folderze.
+  const SND_DIR = 'audio/app-sounds/';
+  const SND_FILES = {
+    [SKEY.flip]:     'obracanie_fiszki_1.mp3',
+    [SKEY.applause]: 'poprawna_odpowiedz_1.mp3',
+    [SKEY.boo]:      'niepoprawna_odpowiedz_1.mp3',
+    [SKEY.oops]:     'prawie_dobrze_1.mp3'
+  };
+  const sndCache = {};
+  function getSndEl(key){
+    if(sndCache[key]) return sndCache[key];
+    const file = SND_FILES[key];
+    if(!file) return null;
+    const a = new Audio(encodeURI(SND_DIR + file));
+    a.preload = 'auto';
+    sndCache[key] = a;
+    return a;
+  }
+  Object.keys(SND_FILES).forEach(getSndEl); // wczytaj od razu, żeby pierwszy dźwięk nie miał opóźnienia
+
+  // --- Zapasowe dźwięki syntezowane (gdy pliku nie ma w folderze) ---
+  let audioCtx = null;
+  function getCtx(){
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+  function tone(freq, when, dur, type='sine', peak=0.25, endFreq=null){
+    const c = getCtx(), t0 = c.currentTime + when;
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, t0);
+    if(endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, t0 + dur);
+    const v = peak * getVolume();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(Math.max(v, 0.0002), t0 + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g).connect(c.destination);
+    o.start(t0); o.stop(t0 + dur + 0.02);
+  }
+  const FALLBACK_SOUNDS = {
+    [SKEY.flip]:     ()=>{ tone(700, 0, .06, 'triangle', .18, 350); },
+    [SKEY.applause]: ()=>{ [523, 659, 784, 1047].forEach((f,i)=> tone(f, i*.09, .22, 'triangle', .22)); },
+    [SKEY.boo]:      ()=>{ tone(220, 0, .55, 'sawtooth', .18, 110); },
+    [SKEY.oops]:     ()=>{ tone(392, 0, .14, 'square', .12); tone(311, .15, .22, 'square', .12); }
+  };
+
+  // Kolejność: 1) dźwięk wgrany w ustawieniach, 2) plik z audio/app-sounds/, 3) zapasowy dźwięk syntezowany
+  function playSound(key){
+    try{
+      if(isMuted()) return;
+      const custom = localStorage.getItem(key);
+      if(custom){
+        const a = new Audio(custom);
+        a.volume = getVolume();
+        a.play().catch(()=>{});
+        return;
+      }
+      const el = getSndEl(key);
+      if(el){
+        el.currentTime = 0;
+        el.volume = getVolume();
+        el.play().catch(()=> FALLBACK_SOUNDS[key]?.());
+        return;
+      }
+      FALLBACK_SOUNDS[key]?.();
+    }catch(e){}
+  }
+  if(volume) volume.addEventListener('input', ()=> localStorage.setItem(SKEY.volume, String(volume.value)));
+  if(mute) mute.addEventListener('change', ()=> localStorage.setItem(SKEY.mute, mute.checked ? '1' : '0'));
+  if(testAll) testAll.addEventListener('click', ()=>
+    [SKEY.flip, SKEY.applause, SKEY.boo, SKEY.oops].forEach((k,i)=> setTimeout(()=> playSound(k), i*900))
+  );
+
+  // Each custom sound: file input + status badge + play/clear buttons.
+  // The file name is stored next to the sound (key + '_name') so the status survives a page reload.
+  const SOUNDS = [
+    {key:SKEY.flip,     file:'#fileFlip',     play:'#playFlip',     clear:'#clearFlip',     st:'#stFlip'},
+    {key:SKEY.applause, file:'#fileApplause', play:'#playApplause', clear:'#clearApplause', st:'#stApplause'},
+    {key:SKEY.boo,      file:'#fileBoo',      play:'#playBoo',      clear:'#clearBoo',      st:'#stBoo'},
+    {key:SKEY.oops,     file:'#fileOops',     play:'#playOops',     clear:'#clearOops',     st:'#stOops'}
+  ];
+  function refreshSoundStatus(){
+    SOUNDS.forEach(s=>{
+      const has = !!localStorage.getItem(s.key);
+      const name = localStorage.getItem(s.key + '_name');
+      const st = $(s.st);
+      st.textContent = has ? `✅ ${name || 'wgrany'}` : 'domyślny';
+      st.title = has ? (name || '') : SND_FILES[s.key];
+      st.classList.toggle('set', has);
+      $(s.play).disabled = false;      // zawsze można odsłuchać (własny lub domyślny)
+      $(s.clear).disabled = !has;      // „Usuń” tylko dla własnego pliku
+    });
+  }
+  async function saveFileToLS(input, key){
+    const f = input.files && input.files[0];
+    if(!f) return;
+    try{
+      const dataUrl = await fileToDataUrl(f);
+      localStorage.setItem(key, dataUrl);
+      localStorage.setItem(key + '_name', f.name);
+      showToast(`Zapisano dźwięk: ${f.name}`);
+    }catch(e){
+      console.error(e);
+      showToast('Nie udało się zapisać dźwięku – plik jest za duży dla pamięci przeglądarki (ok. 5 MB łącznie). Wybierz krótszy plik.', 4000);
+    }finally{
+      input.value = '';
+      refreshSoundStatus();
+    }
+  }
+  SOUNDS.forEach(s=>{
+    const input = $(s.file);
+    input.addEventListener('change', ()=> saveFileToLS(input, s.key));
+    $(s.play).addEventListener('click', ()=> playSound(s.key));
+    $(s.clear).addEventListener('click', ()=>{
+      localStorage.removeItem(s.key);
+      localStorage.removeItem(s.key + '_name');
+      refreshSoundStatus();
+      showToast('Przywrócono dźwięk domyślny');
+    });
+  });
+  refreshSoundStatus();
+
+  // ===== TTS (robust loader + show-all option) =====
+  const ttsVoiceSel = $('#ttsVoice'), ttsTest = $('#ttsTest'), voiceInfo = $('#voiceInfo'), showAllVoices = $('#showAllVoices');
+  let VOICES = [];
+  function fillVoiceSelect(list){
+    ttsVoiceSel.innerHTML = '';
+    const pref = localStorage.getItem(SKEY.ttsVoice) || '';
+    list.forEach(v=>{
+      const o = document.createElement('option');
+      o.value = v.voiceURI;
+      o.textContent = `${v.name} (${v.lang}${v.localService ? ', local' : ''})` + (v.default ? ' — domyślny' : '');
+      if(v.voiceURI === pref) o.selected = true;
+      ttsVoiceSel.appendChild(o);
+    });
+    if(!ttsVoiceSel.value && list[0]){
+      ttsVoiceSel.value = list[0].voiceURI;
+      localStorage.setItem(SKEY.ttsVoice, list[0].voiceURI);
+    }
+  }
+  function updateVoiceInfo(list, filtered){
+    if(!voiceInfo) return;
+    voiceInfo.style.display = 'block';
+    if(filtered.length === 0){
+      voiceInfo.innerHTML = 'Nie znaleziono norweskich głosów. Na Chromebooku dodaj: <b>Settings → Accessibility → Text-to-Speech → Voice Selection → Add more voices → Norwegian</b>.';
+    }else if(filtered.length === 1 && /espeak/i.test(filtered[0].name)){
+      voiceInfo.innerHTML = 'Dostępny tylko głos eSpeak. Aby mieć naturalniejsze głosy, dodaj systemowe norweskie TTS (patrz instrukcja powyżej).';
+    }else{
+      voiceInfo.innerHTML = `Znaleziono ${filtered.length} norweskie głosy (łącznie dostępnych: ${list.length}).`;
+    }
+  }
+  function getAllVoices(){ return window.speechSynthesis ? window.speechSynthesis.getVoices() : []; }
+  function filterNO(list){
+    return list.filter(v=> /^(nb|no|nn)([-_]|$)/i.test(v.lang));
+  }
+  function loadVoicesRobust(){
+    VOICES = getAllVoices();
+    const all = VOICES.slice().sort((a,b)=> a.name.localeCompare(b.name));
+    const filtered = filterNO(all);
+    const listToShow = (showAllVoices && showAllVoices.checked) ? all : filtered;
+    if(ttsVoiceSel){
+      if(listToShow.length > 0){
+        fillVoiceSelect(listToShow);
+      }else{
+        ttsVoiceSel.innerHTML = '<option>Brak głosów — zainstaluj w systemie</option>';
+      }
+    }
+    updateVoiceInfo(all, filtered);
+  }
+  // Initial attempts: some browsers need async retries
+  let tries = 0;
+  function tryLoadVoices(){
+    loadVoicesRobust();
+    if(VOICES.length === 0 && tries < 12){ tries++; setTimeout(tryLoadVoices, 250); }
+  }
+  if('speechSynthesis' in window){
+    window.speechSynthesis.onvoiceschanged = loadVoicesRobust;
+    tryLoadVoices();
+  }
+  if(showAllVoices) showAllVoices.addEventListener('change', loadVoicesRobust);
+  if(ttsVoiceSel) ttsVoiceSel.addEventListener('change', ()=> localStorage.setItem(SKEY.ttsVoice, ttsVoiceSel.value));
+
+  // Speak with one voice and report whether it actually started.
+  // Resolves to 'ok' | 'error:<code>' | 'timeout'.
+  let currentUtterance = null; // keep a reference: Chrome can garbage-collect utterances and drop events
+  function speakWithVoice(text, voice, timeoutMs=2500){
+    return new Promise(resolve=>{
+      const synth = window.speechSynthesis;
+      synth.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      if(voice){ u.voice = voice; u.lang = voice.lang.replace('_','-'); } else { u.lang = 'nb-NO'; }
+      u.rate = 0.95; u.pitch = 1.0; u.volume = isMuted() ? 0 : getVolume();
+      let done = false;
+      const finish = r => { if(done) return; done = true; clearTimeout(timer); resolve(r); };
+      const timer = setTimeout(()=> finish('timeout'), timeoutMs);
+      u.onstart = ()=> finish('ok');
+      u.onerror = e => finish('error:' + (e.error || 'unknown'));
+      currentUtterance = u;
+      setTimeout(()=>{ if(synth.paused) synth.resume(); synth.speak(u); }, 60);
+    });
+  }
+  function selectedVoice(){
+    const uri = localStorage.getItem(SKEY.ttsVoice) || '';
+    const voices = getAllVoices();
+    return voices.find(v=> v.voiceURI === uri) || filterNO(voices)[0] || null;
+  }
+
+  // --- Wymowa: 1) własne nagranie, 2) gotowy plik mp3 (folder zależny od kategorii), 3) TTS z urządzenia ---
+  function audioSlug(t){
+    return t.toLowerCase().replace(/æ/g,'ae').replace(/ø/g,'o').replace(/å/g,'a')
+            .replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');
+  }
+  function playUrl(url){
+    return new Promise(res=>{
+      const a = new Audio(url);
+      a.volume = isMuted() ? 0 : getVolume();
+      a.onerror = ()=> res(false);
+      a.onplaying = ()=> res(true);
+      a.play().catch(()=> res(false));
+    });
+  }
+  function audioDirFor(textNo){
+    const w = getDict().find(x=> x.no === textNo);
+    return (w && AUDIO_DIRS[w.level]) || 'audio/';
+  }
+  async function speak(textNo){
+    const PRON = loadPronMap();
+    const data = PRON[textNo];
+    if(data){ const a = new Audio(data); a.volume = getVolume(); a.play().catch(()=>{}); return; }   // 1. Twoje nagranie
+    if(await playUrl(audioDirFor(textNo) + audioSlug(textNo) + '.mp3')) return;                       // 2. gotowe mp3
+    if(!('speechSynthesis' in window)){ showToast('Brak nagrania dla tego słówka.'); return; }        // 3. TTS z urządzenia
+    const v = selectedVoice();
+    const res = await speakWithVoice(textNo, v);
+    if(res !== 'ok'){
+      showToast(`Głos „${v ? v.name : 'domyślny'}” nie zadziałał (${res}). Kliknij „Przetestuj głosy po kolei” w Ustawieniach dźwięku i wybierz działający.`, 5000);
+    }
+  }
+  if(ttsTest) ttsTest.addEventListener('click', async ()=>{
+    const v = selectedVoice();
+    const res = await speakWithVoice('Hei! Dette er en test av norsk stemme.', v);
+    if(res !== 'ok') showToast(`Głos „${v ? v.name : 'domyślny'}” nie zadziałał (${res}).`, 4000);
+  });
+
+  // Try every Norwegian voice in turn and mark which ones really speak.
+  const ttsScan = $('#ttsScan'), scanLog = $('#scanLog');
+  let scanning = false;
+  if(ttsScan) ttsScan.addEventListener('click', async ()=>{
+    if(scanning || !('speechSynthesis' in window)) return;
+    const list = filterNO(getAllVoices());
+    if(list.length === 0){ scanLog.textContent = 'Brak norweskich głosów do sprawdzenia.'; return; }
+    scanning = true; ttsScan.disabled = true;
+    const lines = [];
+    const results = {};
+    for(let i = 0; i < list.length; i++){
+      const v = list[i];
+      scanLog.textContent = lines.join('\n') + `\n▶ ${i+1}/${list.length}: ${v.name}…`;
+      const res = await speakWithVoice(`Stemme nummer ${i+1}`, v);
+      results[v.voiceURI] = res;
+      lines.push(`${res === 'ok' ? '✅' : '❌'} ${i+1}. ${v.name} (${v.lang})${res === 'ok' ? '' : ' — ' + res}`);
+      await new Promise(r=> setTimeout(r, res === 'ok' ? 1800 : 200));
+    }
+    window.speechSynthesis.cancel();
+    const okCount = Object.values(results).filter(r=> r === 'ok').length;
+    scanLog.textContent = lines.join('\n') + `\n\nDziałające głosy: ${okCount}/${list.length}. Jeśli głos się „uruchomił”, ale nic nie słychać — też go pomiń.`;
+    Array.from(ttsVoiceSel.options).forEach(o=>{
+      const r = results[o.value];
+      if(!r) return;
+      o.textContent = o.textContent.replace(/^(✅|❌) /, '');
+      o.textContent = (r === 'ok' ? '✅ ' : '❌ ') + o.textContent;
+    });
+    scanning = false; ttsScan.disabled = false;
+  });
+
+  // ===== Stats =====
+  function todayKey(){
+    const d = new Date();
+    const y = d.getFullYear(), m = String(d.getMonth()+1).padStart(2,'0'), da = String(d.getDate()).padStart(2,'0');
+    return `${y}-${m}-${da}`;
+  }
+  function loadStats(){ try{ return JSON.parse(localStorage.getItem(SKEY.stats) || '{}'); }catch(e){ return {}; } }
+  function saveStats(obj){ localStorage.setItem(SKEY.stats, JSON.stringify(obj)); }
+  function logRound(s){
+    const key = todayKey();
+    const db = loadStats();
+    if(!db[key]) db[key] = {rounds:0, good:0, ok:0, bad:0};
+    db[key].rounds += 1;
+    db[key].good += s.good;
+    db[key].ok += s.ok;
+    db[key].bad += s.bad;
+    saveStats(db);
+  }
+  function renderStats(){
+    const db = loadStats();
+    const tbody = document.querySelector('#statsTable tbody');
+    if(!tbody) return;
+    tbody.innerHTML = '';
+    const rows = Object.keys(db).sort().map(d=>{
+      const s = db[d];
+      const total = s.good + s.ok + s.bad || 1;
+      const eff = Math.round((s.good / total) * 100);
+      return `<tr><td>${d}</td><td>${s.rounds}</td><td>${s.good}</td><td>${s.ok}</td><td>${s.bad}</td><td>${eff}%</td></tr>`;
+    }).join('');
+    tbody.innerHTML = rows || `<tr><td colspan="6" class="muted">Brak danych — zagraj rundę 🙂</td></tr>`;
+  }
+  const exportCSV = $('#exportCSV'), clearStats = $('#clearStats');
+  if(exportCSV) exportCSV.addEventListener('click', ()=>{
+    const db = loadStats();
+    const lines = [['data','rundy','wiem','bez_pisowni','nie_wiem','skutecznosc_%']];
+    Object.keys(db).sort().forEach(d=>{
+      const s = db[d];
+      const total = s.good + s.ok + s.bad || 1;
+      const eff = Math.round((s.good / total) * 100);
+      lines.push([d, s.rounds, s.good, s.ok, s.bad, eff]);
+    });
+    const csv = lines.map(r=> r.join(',')).join('\n');
+    const blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `fiszki_statystyki_${todayKey()}.csv`;
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  if(clearStats) clearStats.addEventListener('click', ()=>{
+    if(confirm('Na pewno usunąć historię?')){ localStorage.removeItem(SKEY.stats); renderStats(); }
+  });
+
+  // ===== DB (sort/edit/delete + recording per row) =====
+  const DB_MAX_ROWS = 300; // przy tysiącach słów pokazujemy pierwsze 300 trafień (użyj wyszukiwarki)
+  let sortState = { key:'', dir:1 };
+  function compare(a, b, key){
+    const va = (a[key] || '').toString().toLowerCase();
+    const vb = (b[key] || '').toString().toLowerCase();
+    if(va < vb) return -1 * sortState.dir;
+    if(va > vb) return 1 * sortState.dir;
+    return 0;
+  }
+  function renderDb(){
+    const dict = getDict();
+    const q = ($('#search')?.value || '').toLowerCase().trim();
+    let list = dict.filter(w=> !q || w.no.toLowerCase().includes(q) || w.pl.toLowerCase().includes(q) || w.level.toLowerCase().includes(q));
+    if(sortState.key){ list = list.slice().sort((a,b)=> compare(a, b, sortState.key)); }
+    const totalHits = list.length;
+    list = list.slice(0, DB_MAX_ROWS);
+    const tbody = document.querySelector('#dbTable tbody');
+    if(!tbody) return;
+    tbody.innerHTML = '';
+    const PRON = loadPronMap();
+    list.forEach(w=>{
+      const hasPron = !!PRON[w.no];
+      const tr = document.createElement('tr');
+      tr.dataset.key = w.no;
+      tr.innerHTML = `
+        <td class="c-no">${w.no}</td>
+        <td class="c-pl">${w.pl}</td>
+        <td class="c-lvl">${w.level}</td>
+        <td>
+          <div class="rec" data-wrap="${w.no}">
+            <button class="ghost" data-act="play" data-no="${w.no}">🔊 Odtwórz</button>
+            <input type="file" accept="audio/*" data-act="file" data-no="${w.no}" style="max-width:210px">
+            <button class="ghost" data-act="rec" data-no="${w.no}">⏺️ Nagraj</button>
+            <button class="ghost" data-act="stop" data-no="${w.no}" disabled>⏹️ Stop</button>
+            <button class="ghost" data-act="delPron" data-no="${w.no}">🗑 Wymowa</button>
+            <span class="dot"></span><span class="time">00:00</span>
+            ${hasPron ? '<span class="pill">wgrane</span>' : '<span class="muted">brak</span>'}
+          </div>
+        </td>
+        <td class="row-actions">
+          <button class="ghost" data-act="edit" data-no="${w.no}">✏️ Edytuj</button>
+          <button class="ghost hidden" data-act="save" data-no="${w.no}">💾 Zapisz</button>
+          <button class="ghost hidden" data-act="cancel" data-no="${w.no}">↩️ Anuluj</button>
+          <button class="ghost" data-act="delword" data-no="${w.no}">🗑 Usuń</button>
+        </td>`;
+      tbody.appendChild(tr);
+    });
+    if(totalHits > DB_MAX_ROWS){
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td colspan="5" class="muted">Pokazano ${DB_MAX_ROWS} z ${totalHits} pozycji — zawęź wyszukiwanie, żeby zobaczyć resztę.</td>`;
+      tbody.appendChild(tr);
+    }
+    updateSortArrows();
+  }
+  function setSort(key){
+    if(sortState.key === key){ sortState.dir *= -1; } else { sortState.key = key; sortState.dir = 1; }
+    renderDb();
+  }
+  function updateSortArrows(){
+    ['ar-no','ar-pl','ar-level'].forEach(id=>{
+      const el = document.getElementById(id);
+      if(el) el.textContent = '';
+    });
+    const arId = {no:'ar-no', pl:'ar-pl', level:'ar-level'}[sortState.key] || null;
+    if(arId){
+      const el = document.getElementById(arId);
+      if(el) el.textContent = sortState.dir > 0 ? '↑' : '↓';
+    }
+  }
+  document.getElementById('th-no').addEventListener('click', ()=> setSort('no'));
+  document.getElementById('th-pl').addEventListener('click', ()=> setSort('pl'));
+  document.getElementById('th-level').addEventListener('click', ()=> setSort('level'));
+  $('#search')?.addEventListener('input', renderDb);
+
+  // Import/Export dictionary
+  const exportDict = $('#exportDict'), importDict = $('#importDict');
+  if(exportDict) exportDict.addEventListener('click', ()=>{
+    const user = loadUserDict();
+    const blob = new Blob([JSON.stringify(user, null, 2)], {type:'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'baza_uzytkownika.json';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  if(importDict) importDict.addEventListener('change', async (e)=>{
+    const f = e.target.files?.[0];
+    if(!f) return;
+    try{
+      const text = await f.text();
+      const arr = JSON.parse(text);
+      if(!Array.isArray(arr)) throw new Error('Plik powinien zawierać tablicę obiektów.');
+      const clean = arr
+        .map(x=>({
+          no: String(x.no || '').trim(),
+          pl: String(x.pl || '').trim(),
+          level: String(x.level || 'A1').toUpperCase(),
+          cat: String(x.cat || '').trim()
+        }))
+        .filter(x=> x.no && x.pl && LEVELS.includes(x.level));
+      const existing = loadUserDict();
+      const map = new Map(existing.map(w=> [w.no.toLowerCase(), w]));
+      clean.forEach(w=> map.set(w.no.toLowerCase(), {no:w.no, pl:w.pl, level:w.level, cat:w.cat}));
+      const merged = Array.from(map.values());
+      saveUserDict(merged);
+      showToast(`Zaimportowano ${clean.length} pozycji (po scaleniu: ${merged.length}).`);
+      renderDb();
+    }catch(err){
+      alert('Błąd importu: ' + (err?.message || 'nieprawidłowy plik JSON'));
+    }finally{
+      e.target.value = '';
+    }
+  });
+
+  // Recording state
+  let mediaStream = null, mediaRec = null, mediaChunks = [], mediaCurrentNO = null, recTimer = null, recStartTs = 0;
+  function pickMime(){
+    if(window.MediaRecorder && MediaRecorder.isTypeSupported){
+      if(MediaRecorder.isTypeSupported('audio/webm;codecs=opus')) return 'audio/webm;codecs=opus';
+      if(MediaRecorder.isTypeSupported('audio/ogg;codecs=opus')) return 'audio/ogg;codecs=opus';
+    }
+    return '';
+  }
+  function fmt(sec){
+    const m = String(Math.floor(sec/60)).padStart(2,'0');
+    const s = String(Math.floor(sec%60)).padStart(2,'0');
+    return `${m}:${s}`;
+  }
+  async function startRec(noKey, wrap){
+    if(!(window.isSecureContext || location.hostname === 'localhost')){ alert('Nagrywanie wymaga HTTPS lub localhost.'); return; }
+    try{
+      if(mediaRec) await stopRec();
+      mediaStream = await navigator.mediaDevices.getUserMedia({audio:true});
+      const mime = pickMime();
+      mediaRec = mime ? new MediaRecorder(mediaStream, {mimeType:mime}) : new MediaRecorder(mediaStream);
+      mediaChunks = []; mediaCurrentNO = noKey;
+      mediaRec.ondataavailable = (e)=>{ if(e.data.size > 0) mediaChunks.push(e.data); };
+      mediaRec.onstop = async ()=>{
+        const blob = new Blob(mediaChunks, {type: mediaRec.mimeType || 'audio/webm'});
+        const dataUrl = await new Promise(res=>{
+          const r = new FileReader();
+          r.onload = ()=> res(r.result);
+          r.readAsDataURL(blob);
+        });
+        const map = loadPronMap(); map[mediaCurrentNO] = dataUrl; savePronMap(map); renderDb();
+        mediaStream.getTracks().forEach(t=> t.stop());
+        mediaStream = null; mediaRec = null; mediaChunks = []; mediaCurrentNO = null;
+      };
+      mediaRec.start();
+      wrap.classList.add('on');
+      wrap.querySelector('[data-act="rec"]').setAttribute('disabled','');
+      wrap.querySelector('[data-act="stop"]').removeAttribute('disabled');
+      const timeEl = wrap.querySelector('.time');
+      recStartTs = Date.now();
+      recTimer = setInterval(()=>{ const sec = (Date.now() - recStartTs) / 1000; timeEl.textContent = fmt(sec); }, 200);
+      showToast('Nagrywanie...');
+    }catch(err){
+      console.error(err);
+      alert('Problem z dostępem do mikrofonu. Sprawdź uprawnienia w Chrome.');
+    }
+  }
+  async function stopRec(){
+    try{
+      if(recTimer){ clearInterval(recTimer); recTimer = null; }
+      if(mediaRec && mediaRec.state !== 'inactive') mediaRec.stop();
+      if(mediaStream) mediaStream.getTracks().forEach(t=> t.stop());
+    }finally{
+      mediaStream = null; mediaRec = null; mediaChunks = []; mediaCurrentNO = null;
+      document.querySelectorAll('.rec').forEach(wrap=>{
+        wrap.classList.remove('on');
+        wrap.querySelector('[data-act="rec"]')?.removeAttribute('disabled');
+        wrap.querySelector('[data-act="stop"]')?.setAttribute('disabled','');
+        const t = wrap.querySelector('.time');
+        if(t) t.textContent = '00:00';
+      });
+      showToast('Zapisano nagranie');
+    }
+  }
+
+  // DB events
+  document.getElementById('dbTable').addEventListener('change', async (e)=>{
+    const t = e.target;
+    if(t.dataset.act === 'file' && t.files && t.files[0]){
+      const data = await fileToDataUrl(t.files[0]);
+      const map = loadPronMap(); map[t.dataset.no] = data; savePronMap(map);
+      renderDb();
+      showToast('Dodano wymowę z pliku');
+    }
+  });
+  document.getElementById('dbTable').addEventListener('click', async (e)=>{
+    const t = e.target;
+    const act = t.dataset.act;
+    const key = t.dataset.no;
+    if(!act) return;
+    const tr = t.closest('tr');
+    const wrap = tr?.querySelector('.rec');
+
+    if(act === 'play'){ speak(key); return; }
+    if(act === 'rec'){ await startRec(key, wrap); return; }
+    if(act === 'stop'){ await stopRec(); return; }
+    if(act === 'delPron'){
+      if(confirm('Usunąć wymowę dla tego wpisu?')){
+        const map = loadPronMap(); delete map[key]; savePronMap(map);
+        renderDb();
+        showToast('Usunięto wymowę');
+      }
+      return;
+    }
+
+    if(act === 'edit'){
+      const noCell = tr.querySelector('.c-no');
+      const plCell = tr.querySelector('.c-pl');
+      const lvlCell = tr.querySelector('.c-lvl');
+      const oldNo = noCell.textContent, oldPl = plCell.textContent, oldLvl = lvlCell.textContent;
+      noCell.innerHTML = `<input class="inline in-no" value="${oldNo}">`;
+      plCell.innerHTML = `<input class="inline in-pl" value="${oldPl}">`;
+      lvlCell.innerHTML = `<select class="inline in-lvl">${
+        LEVELS.map(l=> `<option ${oldLvl === l ? 'selected' : ''}>${l}</option>`).join('')
+      }</select>`;
+      tr.querySelector('[data-act="edit"]').classList.add('hidden');
+      tr.querySelector('[data-act="save"]').classList.remove('hidden');
+      tr.querySelector('[data-act="cancel"]').classList.remove('hidden');
+      return;
+    }
+    if(act === 'cancel'){ renderDb(); return; }
+    if(act === 'save'){
+      const inNo = tr.querySelector('.in-no').value.trim();
+      const inPl = tr.querySelector('.in-pl').value.trim();
+      const inLvl = tr.querySelector('.in-lvl').value;
+      if(!inNo || !inPl){ showToast('Uzupełnij NOR i PL'); return; }
+      const oldKey = tr.dataset.key;
+      const user = loadUserDict();
+      const idx = user.findIndex(w=> w.no.toLowerCase() === oldKey.toLowerCase());
+      const entry = {no: inNo, pl: inPl, level: inLvl};
+      if(idx >= 0) user[idx] = entry; else user.push(entry);
+      saveUserDict(user);
+      const map = loadPronMap();
+      if(oldKey !== inNo && map[oldKey]){ map[inNo] = map[oldKey]; delete map[oldKey]; savePronMap(map); }
+      const rem = loadRemoved();
+      const rIdx = rem.indexOf(inNo);
+      if(rIdx >= 0){ rem.splice(rIdx, 1); saveRemoved(rem); }
+      renderDb();
+      showToast('Zapisano zmiany');
+      return;
+    }
+    if(act === 'delword'){
+      if(!confirm('Na pewno usunąć ten wpis z bazy?')) return;
+      const keyNo = tr.dataset.key;
+      const user = loadUserDict();
+      const idx = user.findIndex(w=> w.no.toLowerCase() === keyNo.toLowerCase());
+      if(idx >= 0){
+        user.splice(idx, 1);
+        saveUserDict(user);
+      }else{
+        const rem = loadRemoved();
+        if(!rem.includes(keyNo)) rem.push(keyNo);
+        saveRemoved(rem);
+      }
+      const map = loadPronMap();
+      if(map[keyNo]){ delete map[keyNo]; savePronMap(map); }
+      renderDb();
+      showToast('Usunięto');
+      return;
+    }
+  });
+
+  // Add panel
+  const btnAdd = $('#btnAdd'), addPanel = $('#addPanel'), addNo = $('#addNo'), addPl = $('#addPl'), addLvl = $('#addLvl');
+  const addPron = $('#addPron'), addSave = $('#addSave'), addCancel = $('#addCancel'), addMsg = $('#addMsg');
+  btnAdd.addEventListener('click', ()=>{
+    const hidden = addPanel.classList.toggle('hidden');
+    btnAdd.classList.toggle('active', !hidden);
+  });
+  addCancel.addEventListener('click', ()=>{
+    addPanel.classList.add('hidden');
+    btnAdd.classList.remove('active');
+  });
+  addSave.addEventListener('click', async ()=>{
+    const noV = addNo.value.trim(), plV = addPl.value.trim();
+    if(!noV || !plV){ addMsg.textContent = 'Uzupełnij NOR i PL.'; return; }
+    let lvlV = addLvl.value;
+    if(MODE !== 'WORDS'){ lvlV = MODE_INFO[MODE].level; }
+    const user = loadUserDict();
+    const idx = user.findIndex(w=> w.no.toLowerCase() === noV.toLowerCase());
+    const entry = {no: noV, pl: plV, level: lvlV};
+    if(idx >= 0) user[idx] = entry; else user.push(entry);
+    saveUserDict(user);
+    const rem = loadRemoved();
+    const ridx = rem.indexOf(noV);
+    if(ridx >= 0){ rem.splice(ridx, 1); saveRemoved(rem); }
+    if(addPron.files && addPron.files[0]){
+      const data = await fileToDataUrl(addPron.files[0]);
+      const map = loadPronMap(); map[noV] = data; savePronMap(map);
+    }
+    addMsg.textContent = 'Zapisano ✅';
+    addNo.value = addPl.value = '';
+    addPron.value = '';
+    renderDb();
+  });
+
+  // ===== Quiz =====
+  let deck = [], index = 0, flipped = false;
+  let statsRound = {good:0, ok:0, bad:0};
+  let wrong = [], halfWrong = [];
+  const btnReveal = $('#reveal'), btnBad = $('#btn-bad'), btnOk = $('#btn-ok'), btnGood = $('#btn-good');
+  const card = $('#card'), pl = $('#pl'), no = $('#no'), lvl = $('#lvl'), lvl2 = $('#lvl2');
+  const bar = $('#bar'), counter = $('#counter'), summary = $('#summary');
+  const countSelect = $('#countSelect');
+
+  // Filtry poziom / kategoria (wielokrotny wybór)
+  const msLevelBox = $('#msLevelBox'), msCatBox = $('#msCatBox');
+  function getChecked(box){
+    return [...box.querySelectorAll('input:checked')].map(i=> i.value);
+  }
+  function buildMs(box, txtEl, values){
+    box.innerHTML = values.map(v=> `<label><input type="checkbox" value="${v}"> ${v}</label>`).join('');
+    box.addEventListener('change', ()=>{
+      const c = getChecked(box);
+      txtEl.textContent = c.length ? c.join(', ') : 'wszystkie';
+    });
+  }
+  buildMs(msLevelBox, $('#msLevelTxt'), ['A1','A2','B1','B2']);
+  buildMs(
+    msCatBox,
+    $('#msCatTxt'),
+    [...new Set(getDict().filter(w=> WORD_LEVELS.includes(w.level) && w.cat).map(w=> w.cat))]
+      .sort((a,b)=> a.localeCompare(b, 'pl'))
+  );
+  document.addEventListener('click', e=>{
+    document.querySelectorAll('.ms[open]').forEach(d=>{
+      if(!d.contains(e.target)) d.open = false;
+    });
+  });
+
+  function shuffle(arr){
+    for(let i = arr.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+  function updateProgress(){
+    const total = deck.length || Number(countSelect.value || 10);
+    const val = Math.min(index, total);
+    bar.style.width = `${(val / total) * 100}%`;
+    counter.textContent = `${val}/${total}`;
+  }
+  // Przyciski oceny pokazują się po odwróceniu karty. Przycisk „Odwróć kartę” jest widoczny cały czas.
+  function setRatingsVisible(v){
+    [btnBad, btnOk, btnGood].forEach(b=> b.classList.toggle('hidden', !v));
+  }
+  function showCurrent(){
+    if(index >= deck.length){ finishRound(); return; }
+    const w = deck[index];
+    card.classList.add('no-anim');
+    card.classList.remove('flipped');
+    pl.textContent = w.pl;
+    no.textContent = '';
+    lvl.textContent = w.level;
+    lvl2.textContent = w.level;
+    flipped = false;
+    setRatingsVisible(false);
+    updateProgress();
+    btnReveal.classList.remove('hidden');
+    summary.classList.add('hidden');
+    requestAnimationFrame(()=> setTimeout(()=> card.classList.remove('no-anim'), 50));
+  }
+  // Odwraca kartę w obie strony (przycisk lub klik w kartę).
+  function reveal(){
+    if(index >= deck.length) return;
+    if(flipped){
+      card.classList.remove('flipped');
+      flipped = false;
+      playSound(SKEY.flip);
+      return;
+    }
+    no.textContent = deck[index].no;
+    card.classList.add('flipped');
+    flipped = true;
+    setRatingsVisible(true);
+    playSound(SKEY.flip);
+  }
+  let grading = false; // blocks double-clicks during the 220 ms transition
+  function grade(kind){
+    if(grading || index >= deck.length) return;
+    grading = true;
+    setTimeout(()=> grading = false, 260);
+    const w = deck[index];
+    if(kind === 'good'){ statsRound.good++; playSound(SKEY.applause); }
+    if(kind === 'ok'){ statsRound.ok++; halfWrong.push(w); playSound(SKEY.oops); }
+    if(kind === 'bad'){ statsRound.bad++; wrong.push(w); playSound(SKEY.boo); }
+    setTimeout(()=>{ index++; showCurrent(); }, 220);
+  }
+  function finishRound(){
+    const total = deck.length;
+    const html = `
+      <div><b>Wyniki rundy 1</b></div>
+      <div class="list">
+        <div class="item"><span>znałem</span><span><b style="color:var(--good)">${statsRound.good}</b> / ${total}</span></div>
+        <div class="item"><span>znałem bez pisowni</span><span><b style="color:var(--warn)">${statsRound.ok}</b> / ${total}</span></div>
+        <div class="item"><span>nie znałem</span><span><b style="color:var(--bad)">${statsRound.bad}</b> / ${total}</span></div>
+      </div>
+      <div style="margin-top:8px">Runda 2 – przegląd pozycji oznaczonych jako <b>nie wiem</b> lub <b>bez pisowni</b>:</div>
+      ${ (wrong.length || halfWrong.length)
+          ? `<div class="list" style="margin-top:10px">${
+              [...wrong, ...halfWrong].reduce((acc, w)=>{
+                const key = w.no + '|' + w.pl;
+                if(!acc._seen[key]){
+                  acc._seen[key] = 1;
+                  acc.html += `<div class='item'><span>${w.no}</span><span class='muted'>${w.pl}</span></div>`;
+                }
+                return acc;
+              }, {_seen:{}, html:''}).html
+            }</div>`
+          : `<div class='muted' style='margin-top:10px'>Nie ma czego powtarzać – super!</div>`}
+      <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+        <button class="ghost" id="review-again">Powtórz nieznane + bez pisowni</button>
+        <button class="primary" id="restart">Nowy zestaw</button>
+      </div>
+    `;
+    summary.innerHTML = html;
+    summary.classList.remove('hidden');
+    setRatingsVisible(false);
+    // end-of-set state: full progress bar, neutral card, no "Odwróć kartę" button
+    updateProgress();
+    card.classList.add('no-anim');
+    card.classList.remove('flipped');
+    pl.innerHTML = '<img class="end-icon" src="app-graphics/koniec-zestawu.svg" alt=""><div>Koniec zestawu</div>';
+    no.textContent = '';
+    lvl.textContent = '—';
+    lvl2.textContent = '—';
+    btnReveal.classList.add('hidden');
+    requestAnimationFrame(()=> setTimeout(()=> card.classList.remove('no-anim'), 50));
+    logRound(statsRound);
+    renderStats();
+    const uniq = {};
+    const reviewDeck = [...wrong, ...halfWrong].filter(w=>{
+      const k = w.no + '|' + w.pl;
+      if(uniq[k]) return false;
+      uniq[k] = 1;
+      return true;
+    });
+    document.getElementById('restart')?.addEventListener('click', startNewSet);
+    document.getElementById('review-again')?.addEventListener('click', ()=>{
+      if(reviewDeck.length === 0) return;
+      deck = reviewDeck; index = 0; flipped = false;
+      statsRound = {good:0, ok:0, bad:0};
+      wrong = []; halfWrong = [];
+      updateProgress();
+      showCurrent();
+    });
+  }
+  function startNewSet(){
+    const dict = getDict();
+    const count = Math.max(1, parseInt(countSelect?.value || '10', 10));
+    let pool = dict;
+    let filterDesc = '';
+    if(MODE === 'WORDS'){
+      const lv = getChecked(msLevelBox), ct = getChecked(msCatBox);
+      pool = pool.filter(w=>
+        WORD_LEVELS.includes(w.level) &&
+        (!lv.length || lv.includes(w.level.toUpperCase())) &&
+        (!ct.length || ct.includes(w.cat || ''))
+      );
+      filterDesc = [...lv, ...ct].join(' + ');
+    }else{
+      pool = pool.filter(w=> w.level === MODE_INFO[MODE].level);
+    }
+    if(pool.length === 0){
+      document.getElementById('pl').textContent = "Brak pozycji dla wybranego trybu/poziomu. Dodaj/zaimportuj w 'Baza …'.";
+      document.getElementById('no').textContent = '';
+      document.getElementById('lvl').textContent = '—';
+      document.getElementById('lvl2').textContent = '—';
+      document.getElementById('summary').classList.add('hidden');
+      setRatingsVisible(false);
+      document.getElementById('bar').style.width = '0%';
+      document.getElementById('counter').textContent = `0/${count}`;
+      return;
+    }
+    const shuffled = shuffle(pool.slice());
+    deck = shuffled.slice(0, Math.min(count, shuffled.length));
+    if(pool.length < count){
+      showToast(`W wybranym filtrze${filterDesc ? ' (' + filterDesc + ')' : ''} dostępnych jest tylko ${pool.length} pozycji (prosiłeś o ${count}) – tyle zostało wygenerowanych.`, 7000);
+    }
+    index = 0; flipped = false;
+    statsRound = {good:0, ok:0, bad:0};
+    wrong = []; halfWrong = [];
+    showCurrent();
+  }
+
+  // ===== Panel toggles =====
+  const settingsBox = $('#settings'), toggleSettings = $('#toggleSettings'), dbPanel = $('#dbPanel');
+  const btnStats = $('#btnStats'), statsPanel = $('#statsPanel');
+  function togglePanel(panel, btn){
+    const hidden = panel.classList.toggle('hidden');
+    btn.classList.toggle('active', !hidden);
+  }
+  toggleSettings.addEventListener('click', ()=> togglePanel(settingsBox, toggleSettings));
+  btnDb.addEventListener('click', ()=>{
+    togglePanel(dbPanel, btnDb);
+    if(!dbPanel.classList.contains('hidden')) renderDb();
+  });
+  btnStats.addEventListener('click', ()=>{
+    togglePanel(statsPanel, btnStats);
+    if(!statsPanel.classList.contains('hidden')) renderStats();
+  });
+
+  // ===== Top controls =====
+  document.getElementById('generate').addEventListener('click', startNewSet);
+  document.getElementById('reveal').addEventListener('click', reveal);
+  card.addEventListener('click', e=>{ if(e.target.closest('#speakBtn')) return; reveal(); });
+  document.getElementById('btn-good').addEventListener('click', ()=> grade('good'));
+  document.getElementById('btn-ok').addEventListener('click', ()=> grade('ok'));
+  document.getElementById('btn-bad').addEventListener('click', ()=> grade('bad'));
+  document.getElementById('speakBtn').addEventListener('click', ()=>{
+    const w = deck[index];
+    if(!w) return;
+    speak(w.no);
+  });
+
+  // INIT — hide rating buttons
+  [btnBad, btnOk, btnGood].forEach(b=> b.classList.add('hidden'));
+});
+</script>
+</body>
+</html>
